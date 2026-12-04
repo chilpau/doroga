@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" fill="none">
+  <defs>
+    <pattern id="rail" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M1 0v12" stroke="#51483c" stroke-width=".8"/></pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="m-2 2 4-4m-2 8 6-6m-2 8 4-4" stroke="#51483c" stroke-width=".55"/></pattern>
+    <g id="pier" stroke-linejoin="round"><path d="m-24 0 10 14h28L24 0M-11 14v68l8 3 14-4V14M-3 15v70m-17-2 16 6 25-8-12-3M-20 83v5l16 6 25-8v-5"/><path d="M-11 14h8v71l-8-3z" fill="url(#hatch)"/></g>
+    <g id="lamp"><path d="M0 0v-30l-7-3m7 3 6-3"/></g>
+    <g id="span" stroke="#524a3e" stroke-width="1">
+      <path d="M0 0h560v9H0zM0 9h560v5H0z" fill="url(#hatch)"/>
+      <path d="m0 0 12-6h560l-12 6M0-12h560v12H0z" fill="url(#rail)"/>
+      <path d="M0-9h560M12-18h560m-560 4h560"/>
+      <use href="#pier" x="85" y="14"/><use href="#pier" x="260" y="14"/><use href="#pier" x="435" y="14"/>
+      <use href="#lamp" x="52" y="-6"/><use href="#lamp" x="192" y="-6"/><use href="#lamp" x="332" y="-6"/><use href="#lamp" x="472" y="-6"/>
+      <g stroke-width=".65"><path d="M75 122h372M85 105v23m175-23v23m175-23v23m-354-2 8-8m167 8 8-8m167 8 8-8"/></g>
+    </g>
+    <path id="road" d="M-100 570C115 580 158 389 348 386s238 122 432 30 242-236 502-225"/>
+    <g id="junction" stroke="#584f42" stroke-width="1">
+      <path d="M-145 26C-65 26-40-18 25-18H152M-145 39C-65 39-40-5 25-5H152M-145 33C-65 33-40-12 25-12H152" />
+      <path d="M-15-80V95M-4-80V95M-24-77v154m28-155v160" />
+      <path d="M-24-57c0 25-16 35-40 48-33 18-51 26-75 26M4 47c0-25 16-43 43-43h91M32-27c-18 0-28-9-28-28" />
+      <g stroke-dasharray="7 4" stroke-width=".7"><path d="M-10-87v190M-143 33C-65 33-40-12 25-12H155"/></g>
+    </g>
+    <g id="section" stroke="#5d5449" stroke-width=".9">
+      <path d="m0 29 28-19L126 5l98 5 27 19-28-12-97-5-97 5z" fill="url(#hatch)"/>
+      <path d="m0 29 29-8 97-5 97 5 28 8M-10 34l40-8 96-5 96 5 42 8M-22 39h300M28-8h196M28-14v19m98-27v25m98-17V6m-200-9 9-9m89 9 9-9m89 9 9-9"/>
+      <path d="M126-30v83" stroke-dasharray="9 3 2 3"/>
+    </g>
+    <pattern id="survey" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M30 35h10m-5-5v10" stroke="#675f54" stroke-width=".75"/></pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#survey)" opacity=".55"/>
+  <use href="#junction" transform="translate(145 80) rotate(-17) scale(1.25)"/>
+  <use href="#section" transform="translate(395 87) rotate(-6)"/>
+  <use href="#junction" transform="translate(681 526) rotate(24)"/>
+  <use href="#section" transform="translate(914 466) rotate(-12)"/>
+  <use href="#span" transform="matrix(.64,.07,0,.60,140,246)" opacity=".77"/>
+  <g stroke="#645c50" opacity=".8" fill="none">
+    <path d="M-10 193C120 185 260 40 410 35s225 37 310-64m-730 229C120 192 260 47 410 42s225 37 310-64"/>
+    <path d="M12 338l580-75m-557 82-2-19m140 0-2-19m140 1-2-19m140 0-2-19m140 1-2-19" stroke-width=".8"/>
+    <path d="m338 615 100-541m298 550 119-411m-26 82 309 54" stroke-width=".7" stroke-dasharray="14 5 3 5"/>
+  </g>
+  <g stroke="#645c50" stroke-width="1" opacity=".58">
+    <use href="#road" transform="translate(0,-7)"/><use href="#road" transform="translate(0,7)"/>
+    <use href="#road" stroke-dasharray="14 8" stroke-width=".7"/>
+    <g stroke-width=".65"><use href="#road" transform="translate(0,-14)"/><use href="#road" transform="translate(0,14)"/></g>
+  </g>
+  <use href="#span" transform="matrix(.96,-.17,0,.94,741,110)"/>
+  <use href="#span" transform="matrix(.8,-.18,0,.77,-222,510)"/>
+  <g stroke="#776c5b" stroke-width=".65" opacity=".55" stroke-dasharray="14 5 2 5">
+    <path d="m681 140 545-96M758 14l86 280M-40 551l400-91m-226-62 55 193"/>
+  </g>
+</svg>
