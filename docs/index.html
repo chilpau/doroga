@@ -217,7 +217,7 @@ header{background:linear-gradient(112deg,#0d1930,#172943 68%,#14243c);border-col
   .road-artboard{bottom:0}
 }
 @media(max-width:650px) {
-  .opening .hero-inner {min-height:clamp(605px,83svh,720px)}
+  .opening .hero-inner {min-height:clamp(625px,83svh,720px)}
 }
 .route-flag:first-child .flag-pane {
   max-width: none;
@@ -230,28 +230,39 @@ header{background:linear-gradient(112deg,#0d1930,#172943 68%,#14243c);border-col
 @media (max-width: 650px) {
   .route-flags {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: end;
     gap: 6px;
-    /* Align the cards with the page gutters inside the offset landscape. */
-    padding: 0 calc(29% - 50cqw + 22px) 213px calc(71% - 50cqw + 22px);
+    /* Match the page gutters and keep the cards above the crew. */
+    --flag-gutter: clamp(22px, 5.2cqw, 84px);
+    padding: 0 calc(29% - 50cqw + var(--flag-gutter)) 192px
+      calc(71% - 50cqw + var(--flag-gutter));
   }
-  .route-flag:not(:first-child) {position: static; width: auto; height: auto}
-  .route-flag:not(:first-child)::before {display: none}
-  .route-flag:not(:first-child) .road-light {left: var(--pin-x); top: var(--pin-y)}
-  .route-flag:not(:first-child) .flag-pane {
-    position: relative;
-    inset: auto;
-    width: auto;
+  .route-flag {position: static; width: auto; height: auto; min-width: 0}
+  .route-flag::before {display: none}
+  .route-flag .road-light {left: var(--pin-x); top: var(--pin-y)}
+  .route-flag .flag-pane,
+  .route-flag:first-child .flag-pane,
+  .route-flag:nth-child(3) .flag-pane {
+    position: static;
+    width: 100%;
     max-width: none;
     height: 100%;
-    padding: 6px;
+    padding: 6px 4px;
+    border: 1px solid #7188a855;
+    border-left: 2px solid var(--beam);
     border-radius: 4px;
-    animation: none;
   }
-  .flag-tab {font-size: 8px; letter-spacing: .06em; padding-inline: 3px}
-  .flag-pane strong {font-size: clamp(13px, 3.8vw, 17px); letter-spacing: .02em}
-  .flag-pane small {overflow-wrap: anywhere}
+  .flag-tab {font-size: 8px; letter-spacing: 0; padding-inline: 2px}
+  .flag-pane strong {font-size: clamp(12px, 3.4vw, 17px); letter-spacing: 0}
+  .flag-pane small {font-size: clamp(9px, 2.45vw, 12px); white-space: normal; overflow-wrap: anywhere}
+}
+@keyframes mobile-flag-arrive {
+  from {opacity: 0; transform: translateY(8px)}
+  to {opacity: 1; transform: translateY(0)}
+}
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  .flag-pane {animation: mobile-flag-arrive .55s ease-out calc(var(--delay) + .25s) both}
 }
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   :root {
@@ -986,6 +997,7 @@ window.roadCrewSettings = {
     tools.thumb.position.copy(raised).add(vec(-.052,.124,.02));
   }
   function mount(canvas) {
+    const compact = matchMedia('(max-width: 650px) and (pointer: coarse)');
     let renderer;
     try {renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})}
     catch {return ()=>{}}
@@ -1034,7 +1046,8 @@ window.roadCrewSettings = {
       if(visible && !document.hidden) frame=requestAnimationFrame(draw);
     }
     const size=new ResizeObserver(()=>{
-      renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      renderer.shadowMap.enabled=!compact.matches;
+      renderer.setPixelRatio(Math.min(devicePixelRatio,compact.matches ? 1.5 : 2));
       renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
       refresh();
     });
