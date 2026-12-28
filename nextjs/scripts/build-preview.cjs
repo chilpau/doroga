@@ -59,9 +59,6 @@ document.addEventListener("keydown", event => {
     menu.querySelector("summary").focus();
   }
 });`;
-const crew = ["three.min", "settings", "scene"].map(name =>
-  `<script>${read(`public/crew/${name}.js`).replaceAll("</script", "<\\/script")}</script>`,
-).join("\n");
 const page = `<!doctype html>
 <html lang="ru">
 <head>
@@ -77,7 +74,6 @@ ${css}</style>
 <body>
 ${html}
 <script>${navigation}</script>
-${crew}
 </body>
 </html>
 `;

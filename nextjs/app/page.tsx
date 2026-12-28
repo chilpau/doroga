@@ -39,7 +39,6 @@ export default function Home() {
   return <main id="top">
     <Interaction/><div className="opening"><div className="terrain">
       <div className="road-artboard">
-        <canvas className="road-crew" aria-hidden="true" />
         <ul className="route-flags" aria-label="ДСК Гранит в цифрах">
           {company.routeFlags.map(flag => (
             <li className="route-flag" key={flag.type}>
